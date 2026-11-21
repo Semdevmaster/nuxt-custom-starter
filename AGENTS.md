@@ -1,3 +1,64 @@
+## Language
+
+- Always communicate and write explanations strictly in Russian.
+- Keep code, terminal commands, and technical terms in English, unless asked to translate.
+
+## PhpStorm MCP: prefer IDE tools over shell and ad-hoc scripts
+
+A `phpstorm` MCP server is configured (`opencode.json`). Its tools operate on the IDE's
+resolved code model (PSI), so they are more precise and cheaper than text search, shell
+pipelines or throwaway scripts. **Prefer them by default; reach for the shell only for the
+Vite+/Nuxt toolchain and git operations.**
+
+### Use MCP instead of shell/scripts
+
+| Task                                        | Do this                                                                  | Do not do this                                       |
+| ------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------- |
+| List a directory                            | `list_directory_tree`                                                    | `ls`, `find`, `tree`, a listing script               |
+| Read a file (incl. deps / jar / decompiled) | `read_file` (`offset`/`limit`, ≤5000 lines)                              | `cat`, `head`, `sed -n`, `bat`                       |
+| Find text / path / symbol                   | `search_text`, `search_regex`, `search_file`, `search_symbol`            | `grep`, `rg`, `fd`, glob loops                       |
+| Understand dependencies / call flow         | `analyze_calls` (`INCOMING_CALLS` / `OUTGOING_CALLS`), `get_symbol_info` | Find-usages-by-grep, import-scanning scripts         |
+| Structural code search                      | `search_structural` + `get_structural_patterns`                          | hand-written regex / AST / codemod scripts           |
+| Rename a symbol                             | `rename_refactoring` (`preview: true` first)                             | `sed`, multi-file string replacement, per-file edits |
+| Lint / find problems                        | `lint_files` (batch), `get_inspections`, `get_file_problems`             | writing one-off checkers                             |
+| Fix a reported problem                      | `apply_quick_fix` (uses the fix from `get_inspections`)                  | manual patching of a known inspection                |
+| Fix imports                                 | `optimize_imports`                                                       | import cleanup by hand or script                     |
+| Project / dependency questions              | `get_project_modules`, `get_project_dependencies`                        | parsing `package.json` with a script                 |
+| Repo status                                 | `git_status`, `get_changelists`                                          | `git status` / `git diff --name-only` for a summary  |
+| Show work to the user                       | `open_file_in_editor`, `get_all_open_file_paths`                         | printing whole files to the chat                     |
+
+Never create a helper script (`.mjs`, `.ts`, `scripts/*`) to search, rewrite, rename, lint or
+inspect project code — the IDE tools above already do it against resolved types. Scripts are
+for product code the task actually asks for.
+
+### Keep the CLI for what the IDE does not own
+
+- Build, dev server, format, lint-as-CI, typecheck and tests stay CLI: `vp check`, `vp lint`,
+  `vp fmt`, `vp test`, `nuxt prepare`, `bun run dev|build|ci` (see Commands below).
+  `lint_files`/`get_inspections` **supplement** `vp check`, they do not replace it — still run
+  `vp check` and `vp test` before reporting work as done.
+- `execute_terminal_command` only when the IDE's terminal environment matters (its PATH,
+  env vars, a session already running there). Otherwise use the normal shell tool.
+- Git commits/staging stay `git`; use changelists for grouping, not for committing.
+
+### Changelists (isolate agent work)
+
+1. `create_changelist` with a task-descriptive name and `activate: true`; remember
+   `previousActiveChangeList` from the result.
+2. `move_changes_to_changelist` to group edits that already happened.
+3. At the end, `set_active_changelist` with the saved previous name to restore it.
+   Never `delete_changelist` on a changelist you did not create in this session.
+
+### Tooling details
+
+- Lines and columns are **1-based** in every phpstorm tool (`read_file` output is numbered too).
+- `read_file` default limit is 2000 lines; ask for at most 5000 and page with `offset`.
+- `lint_files` may return `timedOut: true` entries or `more: true` — the batch is incomplete, re-run it in smaller chunks.
+- `search_symbol` defaults to project symbols; retry with `search_structural`/`search_regex` or widen paths before assuming code does not exist.
+- `execute_tool` is the generic IDE invoker (e.g. run configurations); `search_ide_actions` → `invoke_ide_action` for IDE commands.
+- Skip PHP/SQL-specific tools in this repo: `xdebug_*`, `laravel_idea_*`, `get_php_project_config`, `get_composer_dependencies`, and all `*_database_*` / `execute_sql_query` tools.
+- If the IDE is closed the server is unreachable (`http://127.0.0.1:64442/stream`): fall back to the built-in `read`/`grep`/`glob` tools and say so instead of retrying repeatedly.
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web
