@@ -93,9 +93,12 @@ release. Add a tool name to select part of the graph. For example, run
 
 # Nuxt 4.5 Application
 
+Этот репозиторий — шаблон проекта: новые приложения разворачиваются одной командой
+`bun create nuxt <app> --template Semdevmaster/nuxt-custom-starter` (подробности — в `README.md`).
+
 Nuxt owns **dev**, **build**, and **runtime**. Vite+ owns **lint**, **format**, **typecheck**, **test**, and **task orchestration**.
 
-- **Nuxt**: `^4.5.0` with `future.compatibilityVersion: 5` (Vite Environment API + Nuxt 5 defaults).
+- **Nuxt**: `^4.7.0` with `future.compatibilityVersion: 5` (Vite Environment API + Nuxt 5 defaults).
 - **TypeScript**: `^7` (typecheck via Vite+ / tsgolint).
 - **Package manager**: Bun (`devEngines.packageManager`).
 - **Nitro preset**: `bun`.
