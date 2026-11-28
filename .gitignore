@@ -26,4 +26,4 @@ logs
 !.env.example
 .vitest/
 
-opencode.json
+opencode.local.json
