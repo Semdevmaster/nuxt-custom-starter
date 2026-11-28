@@ -30,20 +30,25 @@ opencode.json.example# пример MCP-конфига OpenCode (nuxt, nuxt-ui)
 Нужен установленный [Bun](https://bun.sh) (≥ 1.4.5).
 
 ```bash
-bun create nuxt my-app --template Semdevmaster/nuxt-custom-starter --gitInit
+bun create nuxt my-app --template github:Semdevmaster/nuxt-custom-starter --gitInit
 ```
 
 Через npm (флаги — после `--`):
 
 ```bash
-npm create nuxt@latest my-app -- --template Semdevmaster/nuxt-custom-starter --gitInit
+npm create nuxt@latest my-app -- --template github:Semdevmaster/nuxt-custom-starter --gitInit
 ```
+
+> Префикс `github:` обязателен: без него `create nuxt` ищет имя шаблона в официальном
+> реестре стартеров Nuxt (`nuxt/starter/templates`). Это синтаксис [giget](https://github.com/unjs/giget):
+> работают также `gitlab:`, `bitbucket:`, ссылка на ветку/тег и подпапка —
+> `github:user/repo#v1.0.0`, `github:user/repo#main:docs`.
 
 Неинтерактивный режим (CI/агенты) — все ответы аргументами:
 
 ```bash
 bun create nuxt my-app \
-  --template Semdevmaster/nuxt-custom-starter \
+  --template github:Semdevmaster/nuxt-custom-starter \
   --packageManager bun \
   --gitInit \
   --no-modules
@@ -77,12 +82,12 @@ bun run dev
 - **giget напрямую**:
 
   ```bash
-  bunx giget Semdevmaster/nuxt-custom-starter my-app
+  bunx giget github:Semdevmaster/nuxt-custom-starter my-app
   cd my-app && bun install
   ```
 
 - **Фиксация версии**: giget принимает ref и подпапку —
-  `Semdevmaster/nuxt-custom-starter#v1.0.0`, `...#main:docs`.
+  `github:Semdevmaster/nuxt-custom-starter#v1.0.0`, `github:Semdevmaster/nuxt-custom-starter#main:docs`.
 
 ## Команды
 

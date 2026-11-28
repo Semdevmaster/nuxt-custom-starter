@@ -94,7 +94,7 @@ release. Add a tool name to select part of the graph. For example, run
 # Nuxt 4.5 Application
 
 Этот репозиторий — шаблон проекта: новые приложения разворачиваются одной командой
-`bun create nuxt <app> --template Semdevmaster/nuxt-custom-starter` (подробности — в `README.md`).
+`bun create nuxt <app> --template github:Semdevmaster/nuxt-custom-starter` (подробности — в `README.md`).
 
 Nuxt owns **dev**, **build**, and **runtime**. Vite+ owns **lint**, **format**, **typecheck**, **test**, and **task orchestration**.
 
