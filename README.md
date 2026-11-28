@@ -122,9 +122,6 @@ bun run dev
 
 ## Заметки
 
-- `opencode.json` не версионируется (в нём локальные пути PhpStorm MCP). Скопируйте
-  `opencode.json.example` → `opencode.json` и при необходимости добавьте секцию `phpstorm`
-  (IDE генерирует её сам при включении MCP-сервера).
 - Не коммитятся: `.nuxt/`, `.output/`, `node_modules/`, `.agents/` (симлинки skills,
   пересоздаются `bun run skills:sync`). `skills-lock.json` — коммитить.
 - `vue-tsc` намеренно не используется: typecheck идёт через `vp check` (tsgolint, TypeScript 7).
