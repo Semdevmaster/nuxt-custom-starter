@@ -44,6 +44,10 @@ npm create nuxt@latest my-app -- --template github:Semdevmaster/nuxt-custom-star
 > работают также `gitlab:`, `bitbucket:`, ссылка на ветку/тег и подпапка —
 > `github:user/repo#v1.0.0`, `github:user/repo#main:docs`.
 
+> giget по умолчанию берёт ветку **`main`**. Если в репозитории основная ветка `master`,
+> напишите `...nuxt-custom-starter#master` или один раз переименуйте ветку в `main`
+> (GitHub → Settings → Branches → Default branch), чтобы команда работала короткой формой.
+
 Неинтерактивный режим (CI/агенты) — все ответы аргументами:
 
 ```bash
