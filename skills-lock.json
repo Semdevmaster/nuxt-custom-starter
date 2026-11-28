@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "modern-web-guidance": {
+      "source": "modern-web-guidance",
+      "sourceType": "node_modules",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "version": "1.0.2",
+      "computedHash": "ba92ef3c925599a08bc2a8810d275a05785a5db88d3a4f0032ad805565165c3c"
+    }
+  }
+}

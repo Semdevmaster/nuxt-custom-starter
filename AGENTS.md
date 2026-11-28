@@ -142,6 +142,34 @@ Do **not** put Oxlint/Oxfmt in `oxlint.config.ts` / `.oxlintrc.json`. Do **not**
 | `bun run validate`            | `nuxt prepare` → `vp check`                      |
 | `bun run ci`                  | validate + `nuxt build` (cached via Vite+ tasks) |
 
+## Agent skills (skills CLI + npm packages)
+
+Project skills live in `.agents/skills/` (git-ignored) and are **symlinks into `node_modules`**, not
+hand-maintained or IDE-plugin copies. `modern-web-guidance` is a regular `devDependency`; the `skills`
+CLI links its `skills/<name>` folder into `.agents/skills/` and records it in `skills-lock.json`
+(commit that file).
+
+| Script                  | Action                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `bun run skills:sync`   | `skills experimental_sync -y` — relink packaged skills into `.agents/skills/`   |
+| `bun run skills:list`   | `skills list`                                                                   |
+| `bun run skills:check`  | `skills check` (only meaningful for git-sourced skills)                         |
+| `bun run skills:update` | `vp up modern-web-guidance` → sync — bump the skill through the package manager |
+
+- Updates come from the package manager: bump `modern-web-guidance` and the symlinked skill changes with
+  it. Never edit files under `.agents/skills/**` — they are the package's files, relinked on every sync.
+- `prepare` runs the sync after `vp install`, so a fresh clone is wired up automatically.
+- `--include modern-web-guidance#modern-web-guidance` is deliberate: the same package also ships a
+  `chrome-extensions` skill that is not installed here. Drop the filter to install all skills of a package.
+- Invoke the skill's CLI through the local dependency, **not `npx`**: in this repo the Vite+ `npx`/`bunx`
+  shim aborts with `EBADDEVENGINES` (`devEngines` pins `bun`).
+
+  ```sh
+  vp exec modern-web-guidance search "<2-5 word English query>"
+  vp exec modern-web-guidance retrieve "<guide-id>"
+  ```
+
 ## Generated / ignored
 
-Do not commit: `.nuxt/`, `.output/`, `node_modules/`, `dist/`.
+Do not commit: `.nuxt/`, `.output/`, `node_modules/`, `dist/`, `.agents/` (skill symlinks, regenerated
+by `bun run skills:sync`).

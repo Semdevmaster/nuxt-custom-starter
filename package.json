@@ -4,7 +4,11 @@
   "type": "module",
   "scripts": {
     "postinstall": "nuxt prepare",
-    "prepare": "vp config",
+    "prepare": "vp config && skills experimental_sync -y --include modern-web-guidance#modern-web-guidance",
+    "skills:sync": "skills experimental_sync -y --include modern-web-guidance#modern-web-guidance",
+    "skills:list": "skills list",
+    "skills:check": "skills check",
+    "skills:update": "vp up modern-web-guidance && skills experimental_sync -y --include modern-web-guidance#modern-web-guidance",
     "dev": "nuxt dev",
     "build": "nuxt build",
     "generate": "nuxt generate",
@@ -20,20 +24,25 @@
     "ci": "vp run --cache pipeline:ci"
   },
   "dependencies": {
-    "nuxt": "^4.6.4",
+    "@nuxt/ui": "^4.13.1",
+    "nuxt": "^4.7.0",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.46",
-    "vue-router": "^5.5.1"
+    "vue-router": "^5.5.3"
   },
   "devDependencies": {
+    "@iconify-json/lucide": "^1.2.161",
     "@nuxt/eslint-plugin": "^1.17.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
+    "modern-web-guidance": "^1.0.2",
+    "skills": "^1.9.1",
     "typescript": "^7.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
-    "vite-plus": "1.7.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0",
     "vue-tsc": "^3.3.14"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   },
   "devEngines": {
     "packageManager": {
